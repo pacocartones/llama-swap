@@ -361,7 +361,6 @@ func ReplaceRequestModel(r *http.Request, model, replacement string) (*http.Requ
 		// ParseForm leaves r.Form holding the old model and does nothing on a
 		// second call, so clear the parsed fields as the multipart case does:
 		// later handlers then read the model from the rewritten body.
-		r.Form = nil
 		r.PostForm = nil
 	default:
 		if err := r.ParseForm(); err != nil {
