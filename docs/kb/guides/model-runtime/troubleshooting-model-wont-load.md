@@ -110,7 +110,7 @@ file for editor validation as you type:
 | Requests hang, process is running | `proxy` / `${PORT}` mismatch |
 | "model not found" | ID in the request doesn't match the `models` key or an alias |
 | Times out on every first request | `checkEndpoint` wrong, or `healthCheckTimeout` too low |
-| Works once, fails after a swap | previous process not stopped — check `cmdStop` and `unloadTimeout` |
+| Works once, fails after a swap | previous process not stopped — check `cmdStop` and `healthCheckTimeout` |
 | Port already in use | stale process or container |
 | Config won't load at all | unset `${env.VAR}`, or YAML syntax — run with `-validate` |
 

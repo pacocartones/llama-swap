@@ -753,7 +753,8 @@ models:
     # When empty, llama-swap has this default behaviour:
     # - on POSIX systems: a SIGTERM signal is sent
     # - on Windows, calls taskkill to stop the process
-    # - processes have 5 seconds to shutdown until forceful termination is attempted
+    # - processes have unloadTimeout seconds to shut down before they are killed
+    #   (healthCheckTimeout when a swap stops them)
     cmdStop: docker stop ${MODEL_ID}
 
 # hooks: a dictionary of event triggers and actions
