@@ -238,7 +238,14 @@ func mergeModelMacros(modelID string, global, model MacroList) MacroList {
 	merged = append(merged, MacroEntry{Name: "MODEL_ID", Value: modelID})
 	merged = append(merged, global...)
 
+	// A model macro may use the model macros defined before it. Expand those
+	// into its value now: an override takes the global's place in the list,
+	// which comes before the model-only macros it may use.
+	local := make(MacroList, 0, len(model))
 	for _, entry := range model {
+		entry.Value = substituteMacroList(entry.Value, local)
+		local = append(local, entry)
+
 		found := false
 		for i, existing := range merged {
 			if existing.Name == entry.Name {

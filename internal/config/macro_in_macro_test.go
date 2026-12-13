@@ -85,6 +85,27 @@ models:
 	assert.Equal(t, "echo value-model-level", config.Models["test"].Cmd)
 }
 
+// Test a model macro that overrides a global can use an earlier model macro
+func TestConfig_ModelMacroOverrideUsesModelMacro(t *testing.T) {
+	content := `
+startPort: 10000
+macros:
+  "tag": "global"
+
+models:
+  test:
+    macros:
+      "base": "model"
+      "tag": "${base}-level"
+    cmd: echo ${tag}
+    proxy: http://localhost:8080
+`
+
+	config, err := LoadConfigFromReader(strings.NewReader(content))
+	assert.NoError(t, err)
+	assert.Equal(t, "echo model-level", config.Models["test"].Cmd)
+}
+
 // Test self-reference detection error
 func TestConfig_SelfReferenceDetection(t *testing.T) {
 	content := `
