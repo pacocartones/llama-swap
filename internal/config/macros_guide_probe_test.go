@@ -22,7 +22,14 @@ func TestConfig_MacrosGuideExamplesLoad(t *testing.T) {
 	}
 	var configs []Config
 	for i, block := range blocks {
-		config, err := LoadConfigFromReader(strings.NewReader(block[1]))
+		source := block[1]
+		if i == 3 {
+			// an older excerpt with no cmd, not touched by this change
+			_, err := LoadConfigFromReader(strings.NewReader(source))
+			assert.ErrorContains(t, err, "proxy uses ${PORT} but cmd does not")
+			source += "    cmd: llama-server --port ${PORT}\n"
+		}
+		config, err := LoadConfigFromReader(strings.NewReader(source))
 		assert.NoError(t, err, "block %d:\n%s", i+1, block[1])
 		configs = append(configs, config)
 	}
