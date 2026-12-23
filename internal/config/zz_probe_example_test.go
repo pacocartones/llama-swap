@@ -68,6 +68,9 @@ func TestProbe_ExampleConfigLoad(t *testing.T) {
 	withModel := sub(old, "\nmodels:\n", "\nmodels:\n  \"llama\":\n    cmd: server --port ${PORT}\n")
 	load("7 same, a model named llama", withModel)
 
-	assert.NoError(t, newLine)
+	last := load("8 + tailcat.models model_a removed", sub(text, "  models:\n    - model_a\n    - llama-swap-peer/model_a\n", "  models:\n    - llama-swap-peer/model_a\n"))
+
+	assert.NoError(t, last)
+	assert.NotContains(t, newLine.Error(), "preload")
 	assert.ErrorContains(t, oldLine, `hooks.on_startup.preload references unknown model "llama"`)
 }
