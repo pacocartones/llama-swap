@@ -36,6 +36,9 @@ func TestProbe_ExampleConfigLoad(t *testing.T) {
 	t.Setenv("HOME", "/home/x")
 	load("1 + env vars set", text)
 
+	text = sub(text, "    cmd: some-upstream-server\n", "    cmd: some-upstream-server ${PORT}\n")
+	load("1b + PORT in unlisted-model cmd", text)
+
 	start := strings.Index(text, "\n  tailcat-peer:\n")
 	end := strings.Index(text, "\n  openrouter:\n")
 	require.True(t, start > 0 && end > start)
